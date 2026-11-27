@@ -2,10 +2,18 @@
 
 import { useState, useEffect } from 'react';
 import { Play, Pause, RotateCcw } from 'lucide-react';
+import { DEFAULT_SETTINGS, getFocusFlowSettings } from '@/lib/settings';
 
 export default function Dashboard() {
-  const [timeLeft, setTimeLeft] = useState<number>(1500); // 25 min
+  const [pomodoroSeconds, setPomodoroSeconds] = useState(DEFAULT_SETTINGS.pomodoroTime * 60);
+  const [timeLeft, setTimeLeft] = useState(DEFAULT_SETTINGS.pomodoroTime * 60);
   const [isActive, setIsActive] = useState<boolean>(false);
+
+  useEffect(() => {
+    const configuredSeconds = getFocusFlowSettings().pomodoroTime * 60;
+    setPomodoroSeconds(configuredSeconds);
+    setTimeLeft(configuredSeconds);
+  }, []);
 
   useEffect(() => {
     let interval: NodeJS.Timeout;
@@ -19,7 +27,7 @@ export default function Dashboard() {
 
   const minutes = Math.floor(timeLeft / 60).toString().padStart(2, '0');
   const seconds = (timeLeft % 60).toString().padStart(2, '0');
-  const progress = ((1500 - timeLeft) / 1500) * 100;
+  const progress = ((pomodoroSeconds - timeLeft) / pomodoroSeconds) * 100;
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center p-8">
@@ -47,7 +55,7 @@ export default function Dashboard() {
             {isActive ? <Pause size={32} /> : <Play size={32} className="ml-1" />}
           </button>
           <button 
-            onClick={() => { setIsActive(false); setTimeLeft(1500); }}
+            onClick={() => { setIsActive(false); setTimeLeft(pomodoroSeconds); }}
             className="p-5 bg-sand rounded-full hover:bg-track transition-colors shadow-lg"
           >
             <RotateCcw size={32} className="text-muted" />
