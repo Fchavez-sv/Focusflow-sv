@@ -12,12 +12,12 @@ export default function Navigation() {
   ];
 
   return (
-    <nav className="p-4 bg-slate-900 border-b border-slate-800 flex gap-4 justify-center sticky top-0 z-50 shadow-md">
+    <nav className="p-4 bg-paper border-b border-line flex gap-4 justify-center sticky top-0 z-50 shadow-md">
       {links.map(link => (
         <Link 
           key={link.href} 
           href={link.href}
-          className={`px-4 py-2 rounded-lg transition-colors font-medium ${pathname === link.href ? 'bg-violet-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`}
+          className={`px-4 py-2 rounded-lg transition-colors font-medium ${pathname === link.href ? 'bg-clay-dark text-white' : 'text-muted hover:bg-sand hover:text-ink'}`}
         >
           {link.label}
         </Link>

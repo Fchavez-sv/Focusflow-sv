@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 body {
-  background-color: #020617;
-  color: white;
+  background-color: #f5efe5;
+  color: #382c26;
+  font-family: "Segoe UI", Arial, sans-serif;
 }

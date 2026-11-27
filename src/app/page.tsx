@@ -17,21 +17,21 @@ export default async function Home() {
   return (
     <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
       <div className="max-w-2xl">
-        <h1 className="text-5xl font-bold mb-6 bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">
+        <h1 className="text-5xl font-serif font-bold mb-6 bg-gradient-to-r from-clay-dark to-clay bg-clip-text text-transparent">
           Bienvenido a FocusFlow
         </h1>
-        <p className="text-xl text-slate-400 mb-8">
+        <p className="text-xl text-muted mb-8">
           Tu entorno de productividad integral. Diseñado para maximizar tu enfoque usando la técnica Pomodoro y gestión de tareas eficiente.
         </p>
         
-        <blockquote className="border-l-4 border-violet-500 pl-6 italic mb-10 text-lg text-slate-300 mx-auto text-left bg-slate-900/50 p-4 rounded-r-lg">
+        <blockquote className="border-l-4 border-clay pl-6 italic mb-10 text-lg text-ink mx-auto text-left bg-paper p-4 rounded-r-lg shadow-sm">
           "{quote.text}"<br/>
-          <span className="text-sm text-slate-500 not-italic mt-2 block">— {quote.author}</span>
+          <span className="text-sm text-muted not-italic mt-2 block">— {quote.author}</span>
         </blockquote>
         
         <Link 
           href="/dashboard"
-          className="inline-flex items-center gap-2 px-8 py-4 bg-violet-600 hover:bg-violet-700 rounded-xl font-semibold transition-all hover:scale-105 shadow-lg shadow-violet-900/20"
+          className="inline-flex items-center gap-2 px-8 py-4 bg-clay hover:bg-clay-dark rounded-xl font-semibold transition-all hover:scale-105 shadow-lg shadow-clay/20 text-white"
         >
           Ir al Pomodoro <ArrowRight size={20} />
         </Link>

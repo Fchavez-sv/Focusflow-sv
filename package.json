@@ -2,6 +2,7 @@
   "name": "focusflow-pro",
   "version": "0.1.0",
   "private": true,
+  "author": "Francisco Chávez",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
